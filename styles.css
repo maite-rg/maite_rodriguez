@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f9d423, #ff4e50);
+  color: #222;
+  min-height: 100vh;
+  transition: all 0.5s ease;
+}
+
+body.dark-mode {
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: #eee;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 20px 20px;
+}
+
+header img {
+  border: 3px solid #fff;
+  box-shadow: 0 0 20px #ffd700;
+}
+
+#btn-dark-mode {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 50px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ffb347, #ff4e50);
+  box-shadow: 0 0 15px #ffb347;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#btn-dark-mode:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ffd700;
+}
+
+.main-conteiner {
+  text-align: center;
+  padding: 50px 20px;
+  margin: 20px auto;
+  max-width: 900px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+}
+.main-conteiner h1 {
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 0 0 20px #ffd700, 0 0 30px #ff4e50;
+}
+.main-conteiner p,
+.main-conteiner span {
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: 0 0 10px #ffcc33;
+}
+
+.search {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+.search input {
+  padding: 12px 20px;
+  width: 250px;
+  border: none;
+  border-radius: 50px 0 0 50px;
+  outline: none;
+  font-size: 1rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+.search button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 0 50px 50px 0;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ff4e50, #f9d423);
+  box-shadow: 0 0 15px #ff4e50;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ffd700;
+}
+
+#personajes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.personaje-card {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  text-align: center;
+  padding: 15px;
+  transition: 0.5s;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255, 255, 0, 0.3);
+}
+.personaje-card img {
+  border: 3px solid #fff;
+  border-radius: 0;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  box-shadow: 0 0 20px #ffd700;
+  transition: 0.5s;
+}
+.personaje-card:hover img {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 0 35px #ffcc33;
+}
+.personaje-card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: 0 0 10px #ffd700;
+}
+
+#btn-load-more {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ffb347, #ff4e50);
+  box-shadow: 0 0 20px #ffb347;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1.1rem;
+}
+#btn-load-more:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 35px #ffd700;
+}
+
+#loader {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #fff;
+  text-shadow: 0 0 10px #ffcc33, 0 0 20px #ff4e50;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 5px #ffd700, 0 0 10px #ff4e50; }
+  to   { text-shadow: 0 0 20px #ffcc33, 0 0 30px #ff4e50; }
+}
+
+body.dark-mode .personaje-card {
+  background: rgba(50, 50, 70, 0.4);
+  box-shadow: 0 0 20px #9b59b6;
+}
+body.dark-mode #btn-load-more,
+body.dark-mode #btn-dark-mode,
+body.dark-mode .search button {
+  background: linear-gradient(45deg, #9b59b6, #8e44ad);
+  box-shadow: 0 0 20px #9b59b6;
+}
+body.dark-mode .main-conteiner h1,
+body.dark-mode .main-conteiner p,
+body.dark-mode .main-conteiner span,
+body.dark-mode .personaje-card h3,
+body.dark-mode #loader {
+  color: #fff;
+  text-shadow: 0 0 15px #9b59b6;
+}
